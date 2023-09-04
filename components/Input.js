@@ -1,6 +1,6 @@
 import { TextInput, SafeAreaView } from "react-native";
 
-export function SimpleInput({ width = "90%", height = "auto", borderWidth = 1, borderColor = "#4b5bf5",
+export function SimpleInput({ width = "90%", height = "auto", borderWidth = 1, borderColor = "#FFA07A",
     borderRadius = 30, backgroundColor = "#FFF", shadowColor = "#000", shadowOpacity = 0.2,
     shadowRadius = 8, elevation = 0.1, alignItems = "flex-start", alignSelf = "flex-start",
     justifyContent = "center", padding = "2%", alignself = "center", placeholder = "default placeholder",

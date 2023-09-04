@@ -2,8 +2,8 @@ import React from 'react';
 import { TouchableOpacity } from "react-native";
 import { SimpleText } from "./SimpleText";
 
-export function ButtonFull ({ width = "50%", height = "auto", borderWidth = 1, borderColor = "#4b5bf5",
-    borderRadius = 30, backgroundColor = "#4b5bf5", shadowColor = "#000", shadowOpacity = 0.2,
+export function ButtonFull ({ width = "50%", height = "auto", borderWidth = 1, borderColor = "#FFA07A",
+    borderRadius = 30, backgroundColor = "#FFA07A", shadowColor = "#000", shadowOpacity = 0.2,
     shadowRadius = 8, elevation = 0.1, alignItems = "center", alignSelf = "flex-start",
     justifyContent = "center", padding = "5%", alignself = "center", text = "default text", link = "",
     textColor = "#FFF", navigation, onPress }) {

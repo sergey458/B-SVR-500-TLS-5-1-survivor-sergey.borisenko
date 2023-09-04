@@ -12,9 +12,9 @@ const LogIn = ({ navigation }) => {
       style={styles.container}>
       {/* <Text style={styles.text}>Log In Page</Text>
       <Button title="Go to Home Page" onPress={() => navigation.navigate('HomePage')} /> */}
-        <SimpleInput placeholder="E-mail" height='7%'/>
+        <SimpleInput placeholder="E-mail" height={50}/>
         <LineJump/>
-        <SimpleInput placeholder="Mot de passe" height='7%'/>
+        <SimpleInput placeholder="Mot de passe" height={50}/>
         <LineJump/><LineJump/><LineJump/>
         <ButtonFull text="Se connecter" onPress={() => navigation.navigate('HomePage')}/>
     </LinearGradient>
