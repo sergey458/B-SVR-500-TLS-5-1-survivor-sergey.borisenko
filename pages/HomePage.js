@@ -6,6 +6,7 @@ const HomePage = ({navigation}) => {
     <View style={styles.container}>
       <Text style={styles.text}>Bienvenue sur la page Home !</Text>
       <Button title="Go to Log In Page" onPress={() => navigation.navigate('LogIn')} />
+      <Button title="Go to Profile Page" onPress={() => navigation.navigate('Profile')} />
     </View>
   );
 }
