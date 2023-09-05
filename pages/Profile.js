@@ -53,6 +53,7 @@ const Profile = ({ navigation }) => {
         backgroundColor: "#5034FF", justifyContent: "center", padding: "3%", borderRadius: 10}}>
             <Text style={{fontSize: 18, marginLeft: "5%", color: "#FFF", fontWeight: "bold"}}>Widgets et personalisation</Text>
         </View>
+        <LineJump />
         <View style={{alignItems: "flex-start", alignSelf: "flex-start"}}>
             <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Afficher la météo</Text>
             <RadioList data={meteo} />
