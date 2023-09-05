@@ -7,12 +7,25 @@ import { RadioButton } from 'react-native-paper';
 import { RadioList } from '../components/Radio';
 
 
-const options = [
-    {id :'meteo', value: 'Afficher la météo'},
-    {id: "mail", value: "Autoriser les mails"},
-    {id: "chat", value: "Autoriser le chat"},
-    {id: "fichier", value: "Autoriser l'explorateur de fichiers"}
+const meteo = [
+    {id :'yes', value: 'Autoriser'},
+    {id: "no", value: "Refuser"},
   ];
+
+const mail = [
+    {id :'yes', value: 'Autoriser'},
+    {id: "no", value: "Refuser"},
+    ];
+
+const chat = [
+    {id :'yes', value: 'Autoriser'},
+    {id: "no", value: "Refuser"},
+]
+
+const fichier = [
+    {id :'yes', value: 'Autoriser'},
+    {id: "no", value: "Refuser"},
+]
 
 
 const Profile = ({ navigation }) => {
@@ -41,7 +54,15 @@ const Profile = ({ navigation }) => {
             <Text style={{fontSize: 18, marginLeft: "5%", color: "#FFF", fontWeight: "bold"}}>Widgets et personalisation</Text>
         </View>
         <View style={{alignItems: "flex-start", alignSelf: "flex-start"}}>
-        <RadioList data={options} />
+            <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Afficher la météo</Text>
+            <RadioList data={meteo} />
+            <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Autoriser les contacts par mail</Text>
+            <RadioList data={mail} />
+            <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Autoriser les contacts via le chat</Text>
+            <RadioList data={chat} />
+            <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Afficher l'explorateur de fichiers</Text>
+            
+            <RadioList data={fichier} />
         </View>
     </LinearGradient>
   );
