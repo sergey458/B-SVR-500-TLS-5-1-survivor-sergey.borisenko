@@ -15,6 +15,8 @@ const fetchFonts = () => {
 
 const LogIn = ({ navigation }) => {
   const [fontLoaded, setFontLoaded] = useState(false);
+  const [inputEmail, setInputEmail] = useState(''); // État pour l'e-mail
+  const [inputPassword, setInputPassword] = useState(''); // État pour le mot de passe
 
   useEffect(() => {
     fetchFonts().then(() => {
@@ -26,20 +28,62 @@ const LogIn = ({ navigation }) => {
     return null;
   }
 
+  async function PostLogin() {
+    console.log(inputEmail, inputPassword);
+
+    try {
+      let response = await fetch('https://masurao.fr/api/employees/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: inputEmail,
+          password: inputPassword,
+        }),
+      });
+      let json = await response.json();
+      // console.log(json);
+    } catch (error) {
+      console.log('ERROR SA MERE');
+      console.error(error);
+    }
+  }
+
   return (
     <LinearGradient
       colors={['#4c669f', '#3b5998', '#192f6a']}
       style={styles.container}>
-      <Image source={require('../assets/trombone.png')} style={{ width: 200, height: 200, resizeMode: "contain"}} />
-        <Header>
-            <Text style={[styles.text, { fontFamily: 'FasterOne-Regular' }]}>Trombonoscope</Text>
-        </Header>
-      <LineJump /><LineJump /><LineJump />
-      <SimpleInput placeholder="E-mail" height={50} />
+      <Image
+        source={require('../assets/trombone.png')}
+        style={{ width: 200, height: 200, resizeMode: 'contain' }}
+      />
+      <Header>
+        <Text style={[styles.text, { fontFamily: 'FasterOne-Regular' }]}>
+          Trombonoscope
+        </Text>
+      </Header>
       <LineJump />
-      <SimpleInput placeholder="Mot de passe" height={50} />
-      <LineJump /><LineJump /><LineJump />
-      <ButtonFull text="Se connecter" onPress={() => navigation.navigate('HomePage')} />
+      <LineJump />
+      <LineJump />
+      <SimpleInput
+        placeholder="E-mail"
+        height={50}
+        value={inputEmail}
+        onChangeText={(text) => setInputEmail(text)}
+      />
+      <LineJump />
+      <SimpleInput
+        placeholder="Mot de passe"
+        height={50}
+        secureTextEntry={true}
+        value={inputPassword}
+        onChangeText={(text) => setInputPassword(text)}
+      />
+      <LineJump />
+      <LineJump />
+      <LineJump />
+      <ButtonFull text="Se connecter" onPress={PostLogin} />
     </LinearGradient>
   );
 };
