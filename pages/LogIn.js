@@ -1,25 +1,48 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Button } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SimpleInput } from '../components/Input';
 import { LineJump } from '../components/LineJump';
 import { ButtonFull } from '../components/ButtonFull';
+import { Header } from '../components/Header';
+import * as Font from 'expo-font';
+
+const fetchFonts = () => {
+  return Font.loadAsync({
+    'FasterOne-Regular': require('../assets/fonts/FasterOne-Regular.ttf'),
+  });
+};
 
 const LogIn = ({ navigation }) => {
+  const [fontLoaded, setFontLoaded] = useState(false);
+
+  useEffect(() => {
+    fetchFonts().then(() => {
+      setFontLoaded(true);
+    });
+  }, []);
+
+  if (!fontLoaded) {
+    return null;
+  }
+
   return (
     <LinearGradient
       colors={['#4c669f', '#3b5998', '#192f6a']}
       style={styles.container}>
-      {/* <Text style={styles.text}>Log In Page</Text>
-      <Button title="Go to Home Page" onPress={() => navigation.navigate('HomePage')} /> */}
-        <SimpleInput placeholder="E-mail" height={50}/>
-        <LineJump/>
-        <SimpleInput placeholder="Mot de passe" height={50}/>
-        <LineJump/><LineJump/><LineJump/>
-        <ButtonFull text="Se connecter" onPress={() => navigation.navigate('HomePage')}/>
+      <Header>
+        <Text style={[styles.text, { fontFamily: 'FasterOne-Regular' }]}>Trombonoscope</Text>
+      </Header>
+      <SimpleInput placeholder="E-mail" height={50} />
+      <LineJump />
+      <SimpleInput placeholder="Mot de passe" height={50} />
+      <LineJump />
+      <LineJump />
+      <LineJump />
+      <ButtonFull text="Se connecter" onPress={() => navigation.navigate('HomePage')} />
     </LinearGradient>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {
