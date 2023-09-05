@@ -7,6 +7,9 @@ import { ButtonFull } from '../components/ButtonFull';
 import { Header } from '../components/Header';
 import * as Font from 'expo-font';
 
+// oliver.lewis@masurao.jp
+// password
+
 const fetchFonts = () => {
   return Font.loadAsync({
     'FasterOne-Regular': require('../assets/fonts/FasterOne-Regular.ttf'),
