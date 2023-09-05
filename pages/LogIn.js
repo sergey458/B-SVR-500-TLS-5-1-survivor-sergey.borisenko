@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, Button } from 'react-native';
+import { View, Text, StyleSheet, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SimpleInput } from '../components/Input';
 import { LineJump } from '../components/LineJump';
@@ -30,15 +30,15 @@ const LogIn = ({ navigation }) => {
     <LinearGradient
       colors={['#4c669f', '#3b5998', '#192f6a']}
       style={styles.container}>
-      <Header>
-        <Text style={[styles.text, { fontFamily: 'FasterOne-Regular' }]}>Trombonoscope</Text>
-      </Header>
+      <Image source={require('../assets/trombone.png')} style={{ width: 200, height: 200, resizeMode: "contain"}} />
+        <Header>
+            <Text style={[styles.text, { fontFamily: 'FasterOne-Regular' }]}>Trombonoscope</Text>
+        </Header>
+      <LineJump /><LineJump /><LineJump />
       <SimpleInput placeholder="E-mail" height={50} />
       <LineJump />
       <SimpleInput placeholder="Mot de passe" height={50} />
-      <LineJump />
-      <LineJump />
-      <LineJump />
+      <LineJump /><LineJump /><LineJump />
       <ButtonFull text="Se connecter" onPress={() => navigation.navigate('HomePage')} />
     </LinearGradient>
   );
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: '5%',
     justifyContent: 'flex-end',
-    paddingBottom: '30%',
+    paddingBottom: '20%',
   },
   text: {
     fontSize: 24,
