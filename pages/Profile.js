@@ -36,7 +36,7 @@ const Profile = ({ navigation }) => {
         <Header>
         <Text style={[styles.text, { fontFamily: 'FasterOne-Regular' }]}>Trombonoscope</Text>
       </Header>
-      <LineJump /><LineJump /><LineJump />
+      <LineJump /><LineJump /><LineJump /><LineJump/>
         <Text style={styles.text}>Votre profil</Text>
         <View style={{flexDirection: 'row', alignItems: "flex-start", width: "90%", marginTop: "10%"}}>
             <Image source={require('../assets/tom.jpg')} style={{ width: 150, height: 150, resizeMode: "cover", aspectRatio: 1/1, borderRadius: 100}} />
@@ -49,7 +49,7 @@ const Profile = ({ navigation }) => {
                 <Text style={{fontSize: 16, fontWeight: "bold", marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>Directeur Commercial</Text>
             </View>
         </View>
-        <View style={{alignSelf: "flex-start", alignItems: "flex-start", width: "80%", marginTop: "10%", 
+        <View style={{alignSelf: "flex-start", alignItems: "flex-start", width: "80%", marginTop: "15%", 
         backgroundColor: "#5034FF", justifyContent: "center", padding: "3%", borderRadius: 10}}>
             <Text style={{fontSize: 18, marginLeft: "5%", color: "#FFF", fontWeight: "bold"}}>Widgets et personalisation</Text>
         </View>
