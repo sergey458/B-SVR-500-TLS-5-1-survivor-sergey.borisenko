@@ -36,6 +36,7 @@ const LogIn = ({ navigation }) => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ'
         },
         body: JSON.stringify({
           email: inputEmail,
@@ -43,7 +44,7 @@ const LogIn = ({ navigation }) => {
         }),
       });
       let json = await response.json();
-      // console.log(json);
+      console.log(json);
     } catch (error) {
       console.log('ERROR SA MERE');
       console.error(error);
