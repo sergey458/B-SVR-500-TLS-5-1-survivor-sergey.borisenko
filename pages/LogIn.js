@@ -45,9 +45,13 @@ const LogIn = ({ navigation }) => {
       });
       let json = await response.json();
       console.log(json);
+      if (response.status === 200) {
+        navigation.navigate('HomePage');
+      } else {
+        console.log('Identifiants incorrects');
+      }
     } catch (error) {
-      console.log('ERROR SA MERE');
-      console.error(error);
+        console.error(error);
     }
   }
 
