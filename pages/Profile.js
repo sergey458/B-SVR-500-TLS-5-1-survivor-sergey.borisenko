@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, Button, Image } from 'react-native';
+import { View, Text, StyleSheet, Button, Image, ScrollView } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Header } from '../components/Header';
 import { LineJump } from '../components/LineJump';
@@ -35,6 +35,9 @@ const Profile = ({ navigation }) => {
     const [name, setName] = useState('');
     const [surname, setSurname] = useState('');
     const [work, setWork] = useState('');
+    const [email, setEmail] = useState('');
+    const [sexe, setSexe] = useState('');
+    const [bdate, setBdate] = useState('');
 
     async function get_info() {
         try {
@@ -53,6 +56,9 @@ const Profile = ({ navigation }) => {
                 setName(json.name);
                 setSurname(json.surname);
                 setWork(json.work);
+                setEmail(json.email);
+                setSexe(json.gender);
+                setBdate(json.birth_date);
                 console.log(name);
             } else {
                 console.log("pas ok");
@@ -75,31 +81,36 @@ const Profile = ({ navigation }) => {
       </Header>
       <LineJump /><LineJump /><LineJump /><LineJump/>
         <Text style={styles.text}>Votre profil</Text>
-        <View style={{flexDirection: 'row', alignItems: "flex-start", width: "90%", marginTop: "10%"}}>
-            <Image source={require('../assets/tom.jpg')} style={{ width: 150, height: 150, resizeMode: "cover", aspectRatio: 1/1, borderRadius: 100}} />
-            <View style={{marginLeft: "8%"}}>
+        <View style={{flexDirection: 'row', width: "100%", marginTop: "10%", marginLeft: "10%"}}>
+            <Image source={require('../assets/tom.jpg')} style={{ width: 130, height: 130, resizeMode: "cover", aspectRatio: 1/1, borderRadius: 100}} />
+            <ScrollView style={{marginLeft: "8%", height: 200, width: "50%"}}>
                 <Text style={{fontSize: 12, marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>Prénom</Text>
                 <Text style={{fontSize: 16, fontWeight: "bold", marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>{name}</Text>
                 <Text style={{fontSize: 12, marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>Nom</Text>
                 <Text style={{fontSize: 16, fontWeight: "bold", marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>{surname}</Text>
                 <Text style={{fontSize: 12, marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>Poste de Travail</Text>
                 <Text style={{fontSize: 16, fontWeight: "bold", marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>{work}</Text>
-            </View>
+                <Text style={{fontSize: 12, marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>Date de naissance</Text>
+                <Text style={{fontSize: 16, fontWeight: "bold", marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>{bdate}</Text>
+                <Text style={{fontSize: 12, marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>email</Text>
+                <Text style={{fontSize: 16, fontWeight: "bold", marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>{email}</Text>
+                <Text style={{fontSize: 12, marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>sexe</Text>
+                <Text style={{fontSize: 16, fontWeight: "bold", marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>{sexe}</Text>
+            </ScrollView>
         </View>
         <View style={{alignSelf: "flex-start", alignItems: "flex-start", width: "80%", marginTop: "15%", 
         backgroundColor: "#5034FF", justifyContent: "center", padding: "3%", borderRadius: 10}}>
             <Text style={{fontSize: 18, marginLeft: "5%", color: "#FFF", fontWeight: "bold"}}>Widgets et personalisation</Text>
         </View>
         <LineJump />
-        <View style={{alignItems: "flex-start", alignSelf: "flex-start"}}>
+        <View style={{alignSelf: "flex-start", width: "100%"}}>
             <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Afficher la météo</Text>
             <RadioList data={meteo} />
             <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Autoriser les contacts par mail</Text>
             <RadioList data={mail} />
             <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Autoriser les contacts via le chat</Text>
             <RadioList data={chat} />
-            <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Afficher l'explorateur de fichiers</Text>
-            
+            <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Afficher l'explorateur de fichiers</Text>      
             <RadioList data={fichier} />
         </View>
     </LinearGradient>
