@@ -61,8 +61,8 @@ const Person = ({ navigation, route }) => {
         <Text style={[styles.text, { fontFamily: 'FasterOne-Regular' }]}>Trombonoscope</Text>
       </Header>
       <LineJump /><LineJump /><LineJump /><LineJump/>
-        <Text style={styles.text}>Votre profil</Text>
-        <View style={{flexDirection: 'row', width: "100%", marginTop: "10%", marginLeft: "10%"}}>
+        <Text style={styles.text}>{name} {surname}</Text>
+        <LineJump />
             <Image source={{
                 'method': 'GET',
                 'uri': `https://masurao.fr/api/employees/${id}/image`,
@@ -70,8 +70,8 @@ const Person = ({ navigation, route }) => {
                 'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
                 'Authorization': 'Bearer ' + acces_token,
                 'accept': 'image/png'}
-            }} style={{ width: 130, height: 130, resizeMode: "cover", aspectRatio: 1/1, borderRadius: 100}} />
-            <ScrollView style={{marginLeft: "8%", height: 200, width: "50%"}}>
+            }} style={{ width: 200, height: 200, resizeMode: "cover", aspectRatio: 1/1, borderRadius: 100, alignSelf: "center"}} />
+            <ScrollView style={{ height: 200, width: "100%"}}>
                 <Text style={{fontSize: 12, marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>Prénom</Text>
                 <Text style={{fontSize: 16, fontWeight: "bold", marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>{name}</Text>
                 <Text style={{fontSize: 12, marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>Nom</Text>
@@ -85,7 +85,6 @@ const Person = ({ navigation, route }) => {
                 <Text style={{fontSize: 12, marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>sexe</Text>
                 <Text style={{fontSize: 16, fontWeight: "bold", marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>{sexe}</Text>
             </ScrollView>
-        </View>
     </LinearGradient>
   );
 }
@@ -101,6 +100,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: 'bold',
     color: 'white',
+    alignSelf: 'center',
   },
 });
 
