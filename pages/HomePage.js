@@ -12,12 +12,17 @@ const HomePage = ({ navigation }) => {
   const handlePress = () => {
     console.log('Bouton pressé !');
   };
+
+  const goprofile = () => {
+    navigation.navigate('Profile');
+  };
+
     return (
   
       <View style={styles.background}>
       <View style={styles.headerRectangle}>
         <Text style={styles.logo}> TROMBONOSCOPE </Text>
-        <TouchableOpacity onPress={handlePress}>
+        <TouchableOpacity onPress={goprofile}>
           <Image
             style={styles.youPage}
             source={require('../assets/person.png')}

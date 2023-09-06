@@ -113,16 +113,17 @@ const Profile = ({ navigation }) => {
             <Text style={{fontSize: 18, marginLeft: "5%", color: "#FFF", fontWeight: "bold"}}>Widgets et personalisation</Text>
         </View>
         <LineJump />
-        <View style={{alignSelf: "flex-start", width: "100%"}}>
-            <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Afficher la météo</Text>
-            <RadioList data={meteo} />
-            <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Autoriser les contacts par mail</Text>
-            <RadioList data={mail} />
-            <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Autoriser les contacts via le chat</Text>
-            <RadioList data={chat} />
-            <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Afficher l'explorateur de fichiers</Text>      
-            <RadioList data={fichier} />
-        </View>
+            <ScrollView style={{alignSelf: "flex-start", width: "100%"}}>
+                <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Afficher la météo</Text>
+                <RadioList data={meteo} />
+                <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Autoriser les contacts par mail</Text>
+                <RadioList data={mail} />
+                <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Autoriser les contacts via le chat</Text>
+                <RadioList data={chat} />
+                <Text style={{fontSize: 16, marginLeft: "5%", marginTop: "5%", color: "#FFF", fontWeight: "bold"}}>Afficher l'explorateur de fichiers</Text>      
+                <RadioList data={fichier} />
+                <LineJump />
+            </ScrollView>
     </LinearGradient>
   );
 }
@@ -130,10 +131,9 @@ const Profile = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
+    // alignItems: 'center',
     padding: '5%',
     justifyContent: 'flex-start',
-    paddingBottom: '30%',
   },
   text: {
     fontSize: 24,
