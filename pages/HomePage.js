@@ -1,11 +1,11 @@
-import React from 'react';
 import { View, Text, StyleSheet, Button } from 'react-native';
+import React, { useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { ScrollView } from 'react-native'
 import { Image } from 'react-native'
 //import emailImage from './assets/mail.png'
 
-const names = ["bob", "alice", "john", "eric", "antoine", "sergey"];
+const acces_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk1NzM5MTI3fQ.axMoMzY7EyjAnOP0ZZJU0afOJcGld8VRsQ0QxsFepAM"
 
 const HomePage = ({ navigation }) => {
 
@@ -16,6 +16,42 @@ const HomePage = ({ navigation }) => {
   const goprofile = () => {
     navigation.navigate('Profile');
   };
+
+  const [nameList, setNameList] = useState([]);
+  const [surnameList, setSurnameList] = useState([]);
+
+  const [employeesList, setEmployeesList] = useState([]);
+
+  async function get_employees() {
+    try {
+      let response = await fetch('https://masurao.fr/api/employees', {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
+          'Authorization': 'Bearer ' + acces_token
+        },
+      });
+      let json = await response.json();
+      console.log(json);
+      if (response.status === 200) {
+        console.log("ok employees");
+        names = json.map((employee) => employee.name);
+        employees = json.map((employee) => employee);
+        setNameList(names);
+        setEmployeesList(employees);
+        console.log(names);
+      } else {
+        console.log('employees not ok');
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  useEffect(() => {
+    get_employees();
+  }, []);
 
     return (
   
@@ -30,14 +66,14 @@ const HomePage = ({ navigation }) => {
         </TouchableOpacity>
       </View>
       <ScrollView style={styles.scrollView}>
-      {names.map((name, index) => (
+      {employeesList.map((employee, index) => (
         <View key={index}>
           <TouchableOpacity style={styles.button} onPress={handlePress}>
             <Image
               source={require('../assets/gosling.jpg')}
               style={styles.photoProfil}
             />
-            <Text style={styles.text}>{name} Gosling</Text>
+            <Text style={styles.text}>{employee.name} {employee.surname}</Text>
             <View style={styles.menu}>
               <TouchableOpacity onPress={handlePress}>
                 <Image
