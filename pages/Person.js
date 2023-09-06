@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, Button, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, Button, ScrollView, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Header } from '../components/Header';
 import { LineJump } from '../components/LineJump';
@@ -58,7 +58,7 @@ const Person = ({ navigation, route }) => {
       colors={['#4c669f', '#3b5998', '#192f6a']}
       style={styles.container}>
         <Header>
-        <Text style={[styles.text, { fontFamily: 'FasterOne-Regular' }]}>Trombonoscope</Text>
+            <Text style={[styles.text, { fontFamily: 'FasterOne-Regular' }]}>Trombonoscope</Text>
       </Header>
       <LineJump /><LineJump /><LineJump /><LineJump/>
         <Text style={styles.text}>{name} {surname}</Text>
