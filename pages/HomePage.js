@@ -51,7 +51,7 @@ const HomePage = ({ navigation }) => {
   return (
     <LinearGradient colors={['#4c669f', '#3b5998', '#192f6a']} style={styles.background}>
       <View style={styles.headerRectangle}>
-        <Text style={styles.logo}> TROMBONOSCOPE </Text>
+        <Text style={styles.logo}> Trombonoscope </Text>
         <TouchableOpacity onPress={goprofile}>
           <Image
             style={styles.youPage}
@@ -107,31 +107,30 @@ const HomePage = ({ navigation }) => {
   
   const styles = StyleSheet.create({
     headerRectangle: {
-      height: 100,
-      width: 395,
-      backgroundColor: 'royalblue',
+      height: "auto",
+      width: "90%",
+      backgroundColor: '#5034FF',
       alignSelf: 'center',
-      borderRadius: 5,
+      borderRadius: 10,
       marginVertical: 30,
       marginBottom: 'auto',
-  
+      padding: "4%",
       alignItems: 'flex-end',
       justifyContent: 'center',
       flexDirection: 'row',
     },
     logo: {
       color: 'white',
-      fontSize: 30,
+      fontSize: 24,
       alignSelf: 'center',
+      fontWeight: 'bold',
     },
     youPage: {
       //backgroundColor: 'red',
-      height: 80,
-      width: 80,
+      height: 30,
+      width: 30,
       borderRadius: 30,
-      marginHorizontal: 10,
-      marginVertical: 10,
-      alignSelf: 'center',
+      alignSelf: 'flex-end',
     },
     button: {
       alignSelf: 'center',
