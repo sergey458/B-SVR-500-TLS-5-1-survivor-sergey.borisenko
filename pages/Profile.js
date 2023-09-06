@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, Button, Image, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, Button, ScrollView } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Header } from '../components/Header';
 import { LineJump } from '../components/LineJump';
 import { RadioButton } from 'react-native-paper';
 import { RadioList } from '../components/Radio';
+import { Image } from 'expo-image';
 
 const meteo = [
     {id :'yes', value: 'Autoriser'},
@@ -38,6 +39,7 @@ const Profile = ({ navigation }) => {
     const [email, setEmail] = useState('');
     const [sexe, setSexe] = useState('');
     const [bdate, setBdate] = useState('');
+    const [id, setId] = useState(0);
 
     async function get_info() {
         try {
@@ -59,6 +61,7 @@ const Profile = ({ navigation }) => {
                 setEmail(json.email);
                 setSexe(json.gender);
                 setBdate(json.birth_date);
+                setId(json.id);
                 console.log(name);
             } else {
                 console.log("pas ok");
@@ -82,7 +85,14 @@ const Profile = ({ navigation }) => {
       <LineJump /><LineJump /><LineJump /><LineJump/>
         <Text style={styles.text}>Votre profil</Text>
         <View style={{flexDirection: 'row', width: "100%", marginTop: "10%", marginLeft: "10%"}}>
-            <Image source={require('../assets/tom.jpg')} style={{ width: 130, height: 130, resizeMode: "cover", aspectRatio: 1/1, borderRadius: 100}} />
+            <Image source={{
+                'method': 'GET',
+                'uri': `https://masurao.fr/api/employees/${id}/image`,
+                headers: {'Content-Type': 'image/png',
+                'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
+                'Authorization': 'Bearer ' + acces_token,
+                'accept': 'image/png'}
+            }} style={{ width: 130, height: 130, resizeMode: "cover", aspectRatio: 1/1, borderRadius: 100}} />
             <ScrollView style={{marginLeft: "8%", height: 200, width: "50%"}}>
                 <Text style={{fontSize: 12, marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>Prénom</Text>
                 <Text style={{fontSize: 16, fontWeight: "bold", marginLeft: "5%", marginTop: "5%", color: "#FFF"}}>{name}</Text>
