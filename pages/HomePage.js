@@ -1,8 +1,9 @@
-import { View, Text, StyleSheet, Button } from 'react-native';
+import { View, Text, StyleSheet, Button, FlatList } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { ScrollView } from 'react-native'
 import { Image } from 'expo-image';
+
 //import emailImage from './assets/mail.png'
 
 const acces_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk1NzM5MTI3fQ.axMoMzY7EyjAnOP0ZZJU0afOJcGld8VRsQ0QxsFepAM"
@@ -35,7 +36,6 @@ const HomePage = ({ navigation }) => {
         console.log("ok employees");
         employees = json.map((employee) => employee);
         setEmployeesList(employees);
-        console.log(names);
       } else {
         console.log('employees not ok');
       }
@@ -48,9 +48,8 @@ const HomePage = ({ navigation }) => {
     get_employees();
   }, []);
 
-    return (
-  
-      <View style={styles.background}>
+  return (
+    <View style={styles.background}>
       <View style={styles.headerRectangle}>
         <Text style={styles.logo}> TROMBONOSCOPE </Text>
         <TouchableOpacity onPress={goprofile}>
@@ -60,22 +59,25 @@ const HomePage = ({ navigation }) => {
           />
         </TouchableOpacity>
       </View>
-      <ScrollView style={styles.scrollView}>
-      {employeesList.map((employee, index) => (
-        <View key={index}>
+      <FlatList // Remplacez ScrollView par FlatList
+        data={employeesList}
+        keyExtractor={(item, index) => index.toString()}
+        renderItem={({ item, index }) => (
           <TouchableOpacity style={styles.button} onPress={handlePress}>
             <Image
               source={{
-                'method': 'GET',
-                'uri': `https://masurao.fr/api/employees/${employee.id}/image`,
-                headers: {'Content-Type': 'image/png',
-                'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
-                'Authorization': 'Bearer ' + acces_token,
-                'accept': 'image/png'}
-            }}
+                method: 'GET',
+                uri: `https://masurao.fr/api/employees/${item.id}/image`,
+                headers: {
+                  'Content-Type': 'image/png',
+                  'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
+                  'Authorization': 'Bearer ' + acces_token,
+                  'accept': 'image/png'
+                }
+              }}
               style={styles.photoProfil}
             />
-            <Text style={styles.text}>{employee.name} {employee.surname}</Text>
+            <Text style={styles.text}>{item.name} {item.surname}</Text>
             <View style={styles.menu}>
               <TouchableOpacity onPress={handlePress}>
                 <Image
@@ -96,17 +98,13 @@ const HomePage = ({ navigation }) => {
                 />
               </TouchableOpacity>
             </View>
-            
           </TouchableOpacity>
-        </View>
-      ))}
-        
-          <View style={styles.footerRectangle} />
-      </ScrollView>
-      </View>
-  
-    );
-  }
+        )}
+      />
+      <View style={styles.footerRectangle} />
+    </View>
+  );
+}
   
   const styles = StyleSheet.create({
     headerRectangle: {
