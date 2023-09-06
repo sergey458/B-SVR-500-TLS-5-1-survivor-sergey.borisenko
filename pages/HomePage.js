@@ -2,7 +2,7 @@ import { View, Text, StyleSheet, Button } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { ScrollView } from 'react-native'
-import { Image } from 'react-native'
+import { Image } from 'expo-image';
 //import emailImage from './assets/mail.png'
 
 const acces_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk1NzM5MTI3fQ.axMoMzY7EyjAnOP0ZZJU0afOJcGld8VRsQ0QxsFepAM"
@@ -16,9 +16,6 @@ const HomePage = ({ navigation }) => {
   const goprofile = () => {
     navigation.navigate('Profile');
   };
-
-  const [nameList, setNameList] = useState([]);
-  const [surnameList, setSurnameList] = useState([]);
 
   const [employeesList, setEmployeesList] = useState([]);
 
@@ -36,9 +33,7 @@ const HomePage = ({ navigation }) => {
       console.log(json);
       if (response.status === 200) {
         console.log("ok employees");
-        names = json.map((employee) => employee.name);
         employees = json.map((employee) => employee);
-        setNameList(names);
         setEmployeesList(employees);
         console.log(names);
       } else {
@@ -70,7 +65,14 @@ const HomePage = ({ navigation }) => {
         <View key={index}>
           <TouchableOpacity style={styles.button} onPress={handlePress}>
             <Image
-              source={require('../assets/gosling.jpg')}
+              source={{
+                'method': 'GET',
+                'uri': `https://masurao.fr/api/employees/${employee.id}/image`,
+                headers: {'Content-Type': 'image/png',
+                'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
+                'Authorization': 'Bearer ' + acces_token,
+                'accept': 'image/png'}
+            }}
               style={styles.photoProfil}
             />
             <Text style={styles.text}>{employee.name} {employee.surname}</Text>
