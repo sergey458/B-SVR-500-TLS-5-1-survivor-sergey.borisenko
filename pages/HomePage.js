@@ -3,8 +3,8 @@ import React, { useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { ScrollView } from 'react-native'
 import { Image } from 'expo-image';
-
-//import emailImage from './assets/mail.png'
+import { Header } from '../components/Header';
+import { LinearGradient } from 'expo-linear-gradient';
 
 const acces_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk1NzM5MTI3fQ.axMoMzY7EyjAnOP0ZZJU0afOJcGld8VRsQ0QxsFepAM"
 
@@ -49,7 +49,7 @@ const HomePage = ({ navigation }) => {
   }, []);
 
   return (
-    <View style={styles.background}>
+    <LinearGradient colors={['#4c669f', '#3b5998', '#192f6a']} style={styles.background}>
       <View style={styles.headerRectangle}>
         <Text style={styles.logo}> TROMBONOSCOPE </Text>
         <TouchableOpacity onPress={goprofile}>
@@ -101,8 +101,7 @@ const HomePage = ({ navigation }) => {
           </TouchableOpacity>
         )}
       />
-      <View style={styles.footerRectangle} />
-    </View>
+    </LinearGradient>
   );
 }
   
