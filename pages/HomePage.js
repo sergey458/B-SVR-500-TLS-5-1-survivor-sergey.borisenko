@@ -19,6 +19,14 @@ const HomePage = ({ navigation }) => {
     navigation.navigate('Profile');
   };
 
+  const goperson = (id) => {
+    navigation.navigate('Person', {"id": id});
+  };
+
+  const printid = (id) => {
+    console.log(id);
+  };
+
   const [employeesList, setEmployeesList] = useState([]);
 
   async function get_employees() {
@@ -47,6 +55,8 @@ const HomePage = ({ navigation }) => {
 
   useEffect(() => {
     get_employees();
+    printid();
+
   }, []);
 
   return (
@@ -65,7 +75,7 @@ const HomePage = ({ navigation }) => {
         data={employeesList}
         keyExtractor={(item, index) => index.toString()}
         renderItem={({ item, index }) => (
-          <TouchableOpacity style={styles.button} onPress={handlePress}>
+          <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('Person', { id: item.id })}>
             <Image
               source={{
                 method: 'GET',
