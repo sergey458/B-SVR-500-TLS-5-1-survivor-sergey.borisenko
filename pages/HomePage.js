@@ -7,20 +7,16 @@ import { Header } from '../components/Header';
 import { LinearGradient } from 'expo-linear-gradient';
 import { LineJump } from '../components/LineJump';
 
-const acces_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk1NzM5MTI3fQ.axMoMzY7EyjAnOP0ZZJU0afOJcGld8VRsQ0QxsFepAM"
+// const acces_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk1NzM5MTI3fQ.axMoMzY7EyjAnOP0ZZJU0afOJcGld8VRsQ0QxsFepAM"
 
-const HomePage = ({ navigation }) => {
-
+const HomePage = ({ navigation, route }) => {
+  const acces_token = route.params.token;
   const handlePress = () => {
     console.log('Bouton pressé !');
   };
 
   const goprofile = () => {
     navigation.navigate('Profile');
-  };
-
-  const goperson = (id) => {
-    navigation.navigate('Person', {"id": id});
   };
 
   const printid = (id) => {
@@ -63,7 +59,7 @@ const HomePage = ({ navigation }) => {
     <LinearGradient colors={['#4c669f', '#3b5998', '#192f6a']} style={styles.background}>
       <View style={styles.headerRectangle}>
         <Text style={styles.logo}> Trombonoscope </Text>
-        <TouchableOpacity onPress={goprofile}>
+        <TouchableOpacity onPress={() => navigation.navigate('Profile', { token: acces_token })}>
           <Image
             style={styles.youPage}
             source={require('../assets/person.png')}
@@ -75,7 +71,7 @@ const HomePage = ({ navigation }) => {
         data={employeesList}
         keyExtractor={(item, index) => index.toString()}
         renderItem={({ item, index }) => (
-          <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('Person', { id: item.id })}>
+          <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('Person', { id: item.id, token: acces_token })}>
             <Image
               source={{
                 method: 'GET',

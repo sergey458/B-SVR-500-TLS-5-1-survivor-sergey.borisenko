@@ -49,7 +49,7 @@ const LogIn = ({ navigation }) => {
       let json = await response.json();
       console.log(json);
       if (response.status === 200) {
-        navigation.navigate('HomePage');
+        navigation.navigate('HomePage', { token: json.access_token})
       } else {
         console.log('Identifiants incorrects');
       }
