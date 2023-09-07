@@ -44,7 +44,7 @@ const HomePage = ({ navigation }) => {
       if (response.status === 200) {
         console.log("ok employees");
         employees = json.map((employee) => employee);
-        setEmployeesList(employees);
+        setEmployeesList(employees.sort((a, b) => a.surname.localeCompare(b.surname)));
       } else {
         console.log('employees not ok');
       }
