@@ -16,10 +16,20 @@ const fetchFonts = () => {
   });
 };
 
+const displayIncorrectLoginPassword = (isIncorrect) => {
+  console.log({isIncorrect})
+  if (isIncorrect === true) {
+    return <Text style={styles.redText}>Login ou Mot de passe incorrect</Text>;
+  } else {
+    return null;
+  }
+};
+
 const LogIn = ({ navigation }) => {
   const [fontLoaded, setFontLoaded] = useState(false);
   const [inputEmail, setInputEmail] = useState(''); // État pour l'e-mail
   const [inputPassword, setInputPassword] = useState(''); // État pour le mot de passe
+  const [isIncorrect, setIsIncorrect] = useState(false);
 
   useEffect(() => {
     fetchFonts().then(() => {
@@ -51,7 +61,8 @@ const LogIn = ({ navigation }) => {
       if (response.status === 200) {
         navigation.navigate('HomePage');
       } else {
-        console.log('Identifiants incorrects');
+        console.log('Login ou Mot de passe incorrect');
+        setIsIncorrect(true);
       }
     } catch (error) {
         console.error(error);
@@ -74,6 +85,7 @@ const LogIn = ({ navigation }) => {
       <LineJump />
       <LineJump />
       <LineJump />
+      {displayIncorrectLoginPassword(isIncorrect)}
       <SimpleInput
         placeholder="E-mail"
         height={50}
@@ -109,6 +121,11 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: 'white',
   },
+  redText: {
+    fontSize: 16,
+    color: 'red',
+    marginVertical: 5,
+  }
 });
 
 export default LogIn;
